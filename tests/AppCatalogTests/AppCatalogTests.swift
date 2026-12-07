@@ -10,7 +10,8 @@ final class AppCatalogTests: XCTestCase {
         XCTAssertEqual(try catalog.select([]), [])
         XCTAssertThrowsError(try catalog.select(["missing"]))
         XCTAssertThrowsError(try catalog.select(["clickman", "clickman"]))
-        XCTAssertEqual(catalog.apps.count, 8)
+        XCTAssertEqual(try catalog.select(["swiftymodel"]).first?.appStoreID, "1594180242")
+        XCTAssertEqual(catalog.apps.count, 9)
     }
 
     func testAttributionIsEncodedWithoutAddingQueryParameters() throws {

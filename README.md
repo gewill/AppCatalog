@@ -18,6 +18,7 @@ AppCatalog is a Swift Package with no external dependencies. Data, images and tr
 | `openccman` | [OpenCCman](https://apps.apple.com/app/id6474449401) | `6474449401` | v2.1 rendered with `ictool` (design generation 26) |
 | `subbill` | [SubBill](https://apps.apple.com/app/id1561803236) | `1561803236` | v2.0 original PNG; dark corners are part of the asset |
 | `relationship` | [Relationship](https://apps.apple.com/app/id1665455216) | `1665455216` | v1.1.4 original PNG |
+| `swiftymodel` | [SwiftyModel](https://apps.apple.com/app/id1594180242) | `1594180242` | v1.6.0 pre-submission Icon Composer artwork |
 
 Names and descriptions cover **22 locales**: `en`, `ar`, `da`, `de`, `es`, `fi`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nb`, `nl`, `pl`, `pt`, `ru`, `sv`, `th`, `tr`, `zh-Hans` and `zh-Hant`.
 
@@ -32,6 +33,8 @@ Where the new descriptions come from:
 - **Relationship**: the taglines on its website for `en`, `zh-Hans` and `zh-Hant`. Its Chinese product names are localized because Chinese is its primary language; every other locale keeps “Relationship”.
 - **ImagePet**: English only; its `zh-Hans` and `zh-Hant` lines are new.
 - **All remaining locales of ImagePet, OpenCCman and Relationship** are new translations prepared for this catalog and have **not** had a native-speaker review.
+
+SwiftyModel’s [website](https://swiftymodel.gewill.org/en/) already uses the 1.6.0 S-in-braces icon. The maintainer selected this artwork for the catalog ahead of submission. The public Mac App Store version was 1.5.0 on December 7, 2026. The localized subtitles describe JSON-to-Swift conversion and have not had a native-speaker review.
 
 Adding a product here does **not** automatically add a row to any app. Clickman and ImagePet are Mac products; hosts decide where to recommend them. iPerfman Pro (`6444657542`) is a separate App Store product, not the included `iperfman` record.
 
