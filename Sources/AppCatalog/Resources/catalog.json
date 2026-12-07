@@ -855,6 +855,113 @@
         "version": "1.1.4"
       },
       "subtitle": "Find the relationship. Know the right name."
+    },
+    {
+      "appStoreID": "1594180242",
+      "icon": {
+        "path": "icons/swiftymodel.png",
+        "sha256": "f0166a49ba9201592d4c9681de3eb438f76f1bf8af0a1bbb96d88e0b8b8b6f90"
+      },
+      "id": "swiftymodel",
+      "localizations": {
+        "ar": {
+          "name": "SwiftyModel",
+          "subtitle": "حوّل JSON إلى نماذج Swift على جهاز Mac."
+        },
+        "da": {
+          "name": "SwiftyModel",
+          "subtitle": "Lav JSON om til Swift-modeller på din Mac."
+        },
+        "de": {
+          "name": "SwiftyModel",
+          "subtitle": "JSON auf dem Mac in Swift-Modelle umwandeln."
+        },
+        "en": {
+          "name": "SwiftyModel",
+          "subtitle": "Generate Swift models from JSON on your Mac."
+        },
+        "es": {
+          "name": "SwiftyModel",
+          "subtitle": "Genera modelos Swift a partir de JSON en tu Mac."
+        },
+        "fi": {
+          "name": "SwiftyModel",
+          "subtitle": "Luo JSON-datasta Swift-malleja Macillasi."
+        },
+        "fr": {
+          "name": "SwiftyModel",
+          "subtitle": "Générez des modèles Swift à partir de JSON sur Mac."
+        },
+        "hi": {
+          "name": "SwiftyModel",
+          "subtitle": "अपने Mac पर JSON से Swift मॉडल बनाएँ।"
+        },
+        "id": {
+          "name": "SwiftyModel",
+          "subtitle": "Buat model Swift dari JSON di Mac Anda."
+        },
+        "it": {
+          "name": "SwiftyModel",
+          "subtitle": "Genera modelli Swift da JSON sul Mac."
+        },
+        "ja": {
+          "name": "SwiftyModel",
+          "subtitle": "Mac で JSON から Swift モデルを生成。"
+        },
+        "ko": {
+          "name": "SwiftyModel",
+          "subtitle": "Mac에서 JSON으로 Swift 모델을 생성하세요."
+        },
+        "nb": {
+          "name": "SwiftyModel",
+          "subtitle": "Lag Swift-modeller fra JSON på Macen."
+        },
+        "nl": {
+          "name": "SwiftyModel",
+          "subtitle": "Genereer Swift-modellen uit JSON op je Mac."
+        },
+        "pl": {
+          "name": "SwiftyModel",
+          "subtitle": "Generuj modele Swift z danych JSON na Macu."
+        },
+        "pt": {
+          "name": "SwiftyModel",
+          "subtitle": "Gere modelos Swift a partir de JSON no Mac."
+        },
+        "ru": {
+          "name": "SwiftyModel",
+          "subtitle": "Создавайте модели Swift из JSON на Mac."
+        },
+        "sv": {
+          "name": "SwiftyModel",
+          "subtitle": "Skapa Swift-modeller från JSON på din Mac."
+        },
+        "th": {
+          "name": "SwiftyModel",
+          "subtitle": "สร้างโมเดล Swift จาก JSON บน Mac"
+        },
+        "tr": {
+          "name": "SwiftyModel",
+          "subtitle": "Mac’inizde JSON verilerinden Swift modelleri oluşturun."
+        },
+        "zh-Hans": {
+          "name": "SwiftyModel",
+          "subtitle": "在 Mac 上将 JSON 转换为 Swift 模型。"
+        },
+        "zh-Hant": {
+          "name": "SwiftyModel",
+          "subtitle": "在 Mac 上將 JSON 轉換為 Swift 模型。"
+        }
+      },
+      "name": "SwiftyModel",
+      "source": {
+        "originalSHA256": "f0166a49ba9201592d4c9681de3eb438f76f1bf8af0a1bbb96d88e0b8b8b6f90",
+        "retrievedAt": "2026-12-07",
+        "transform": "Rendered the 1.6.0 S-in-braces icon with Icon Composer 27.2 ictool: --export-image --platform macOS --rendition Default --width 1024 --height 1024 --scale 1 --design-generation 27. The hash identifies the original rendered PNG, used unchanged. Public Mac App Store version at retrieval: 1.5.0.",
+        "url": "https://github.com/gewill/SwiftyModel/tree/5613a3a59333511ccad54cea18d0efe29eff174b/SwiftyModel/AppIcon.icon",
+        "version": "1.6.0 (pre-submission)"
+      },
+      "subtitle": "Generate Swift models from JSON on your Mac."
     }
   ],
   "locales": [

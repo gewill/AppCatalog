@@ -3,6 +3,7 @@
 "Clickman" = "Clickman";
 "Fast & Easy Chinese Conversion" = "便捷高效的中文转换工具";
 "Find the relationship. Know the right name." = "理清关系，叫对称呼。";
+"Generate Swift models from JSON on your Mac." = "在 Mac 上将 JSON 转换为 Swift 模型。";
 "ImagePet" = "ImagePet";
 "Local image compression" = "本地图片压缩";
 "Network Diagnostic & Ping Tool" = "网络诊断与 Ping 工具";
@@ -13,5 +14,6 @@
 "Secret Diary" = "Secret Diary";
 "SubBill" = "SubBill";
 "Subscription Tracker" = "订阅管理追踪";
+"SwiftyModel" = "SwiftyModel";
 "iPerf3 Network Speed Test" = "iPerf3 网络速度测试";
 "iPerfman" = "iPerfman";
