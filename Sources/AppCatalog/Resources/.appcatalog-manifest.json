@@ -1,23 +1,23 @@
 {
   "files": {
     "Assets.xcassets/AppCatalog-clickman.imageset/Contents.json": "dc39dcbffc2e4dccfd6d0842aa8625ad7dc6bee7ce11f075c1a497cac4b953cb",
-    "Assets.xcassets/AppCatalog-clickman.imageset/icon.png": "2be60ae6d44be83006cd6a078232111dfeebfe6c40672684a87652ee4c44a905",
+    "Assets.xcassets/AppCatalog-clickman.imageset/icon.png": "62fe25b70ee2ff0c9edaf333d8739f7d582664bed4e2e27ab0334c4146daa439",
     "Assets.xcassets/AppCatalog-imagepet.imageset/Contents.json": "dc39dcbffc2e4dccfd6d0842aa8625ad7dc6bee7ce11f075c1a497cac4b953cb",
-    "Assets.xcassets/AppCatalog-imagepet.imageset/icon.png": "e6ac9ddf1340f52cdd48a94e2d105c78d39a2298fbbcdea8499084608d8bc2f8",
+    "Assets.xcassets/AppCatalog-imagepet.imageset/icon.png": "485b67cd755ac95d8e43fb7a0a549e04f665a27066615caeb4e92b99b0b06ade",
     "Assets.xcassets/AppCatalog-iperfman.imageset/Contents.json": "dc39dcbffc2e4dccfd6d0842aa8625ad7dc6bee7ce11f075c1a497cac4b953cb",
-    "Assets.xcassets/AppCatalog-iperfman.imageset/icon.png": "aa0eafcf7429b3586641951ba0a9fe934ab3e70abcafff2c8739b508ce687c2c",
+    "Assets.xcassets/AppCatalog-iperfman.imageset/icon.png": "011703aedc55a642efe29abf7482837b050089e3f1d23c68547c510b94c1f828",
     "Assets.xcassets/AppCatalog-openccman.imageset/Contents.json": "dc39dcbffc2e4dccfd6d0842aa8625ad7dc6bee7ce11f075c1a497cac4b953cb",
-    "Assets.xcassets/AppCatalog-openccman.imageset/icon.png": "80ddc4bb1a4526bc7e6899c5b0df5ce2a59f19c040af7b3bb68fc32419a0e34b",
+    "Assets.xcassets/AppCatalog-openccman.imageset/icon.png": "615275e145c1c21c5bb7dc2090d162f5f2cd9debdb627c86e4ab23a05eb71786",
     "Assets.xcassets/AppCatalog-pingman.imageset/Contents.json": "dc39dcbffc2e4dccfd6d0842aa8625ad7dc6bee7ce11f075c1a497cac4b953cb",
-    "Assets.xcassets/AppCatalog-pingman.imageset/icon.png": "b018830d36ac0519dae8597710ecc9d0ab3bd87927d738293990e023f2164416",
+    "Assets.xcassets/AppCatalog-pingman.imageset/icon.png": "1a65785d4146c3a90fc4753b015e1217954b02db6254dbe4658a645d76a1b44e",
     "Assets.xcassets/AppCatalog-relationship.imageset/Contents.json": "dc39dcbffc2e4dccfd6d0842aa8625ad7dc6bee7ce11f075c1a497cac4b953cb",
-    "Assets.xcassets/AppCatalog-relationship.imageset/icon.png": "04e205cffc7eeb675423e74661a71e2b9ba7c1fe5e7e9593e6dbe3a0f1fa800b",
-    "Assets.xcassets/AppCatalog-secret-diary.imageset/Contents.json": "d9fb2e3e8f2de98186abcfd0001d943bf514ef8d44fbc5e78f5cc76d44a4043f",
-    "Assets.xcassets/AppCatalog-secret-diary.imageset/icon.jpg": "72ae345da66020f5d479dacd8d1fc7e6d063b67186c0be16cfdde59014d6a6c9",
+    "Assets.xcassets/AppCatalog-relationship.imageset/icon.png": "9c1514326c743cec15821fefa8811efc17c56c162c84c52a7883e84915521c5f",
+    "Assets.xcassets/AppCatalog-secret-diary.imageset/Contents.json": "dc39dcbffc2e4dccfd6d0842aa8625ad7dc6bee7ce11f075c1a497cac4b953cb",
+    "Assets.xcassets/AppCatalog-secret-diary.imageset/icon.png": "447f75a01e2f1133a82f87cd38b88d68865e6a199bb518875a4912b4b782a15e",
     "Assets.xcassets/AppCatalog-subbill.imageset/Contents.json": "dc39dcbffc2e4dccfd6d0842aa8625ad7dc6bee7ce11f075c1a497cac4b953cb",
-    "Assets.xcassets/AppCatalog-subbill.imageset/icon.png": "6d9efd0e78e8c8e5c388ea86ab0a0f00bc38dcbabf0a721ed91ea26774f08af6",
+    "Assets.xcassets/AppCatalog-subbill.imageset/icon.png": "c7595c71196c6281698ee9691d30b92427df6368f621e6be4c5e02ead9dbcbb7",
     "Assets.xcassets/AppCatalog-swiftymodel.imageset/Contents.json": "dc39dcbffc2e4dccfd6d0842aa8625ad7dc6bee7ce11f075c1a497cac4b953cb",
-    "Assets.xcassets/AppCatalog-swiftymodel.imageset/icon.png": "f0166a49ba9201592d4c9681de3eb438f76f1bf8af0a1bbb96d88e0b8b8b6f90",
+    "Assets.xcassets/AppCatalog-swiftymodel.imageset/icon.png": "f67395025b7ccbe3eec86b51b0ace8c8068629e436175c7e43a13ce2160ee2fc",
     "Assets.xcassets/Contents.json": "f5fb0e1f3a8142892ed092efb5955c1c2cc537003a89ad7bbdb9dade7fe8985f",
     "ar.lproj/AppCatalog.strings": "78c88831a6ea28cc8dc452061e8b160761b2b09f964c66885c0786fbb6f5eae1",
     "catalog.json": "339918ec9df473c0f8efe4393fadbf3a717d434ea6208aed666fbb4c8ebe4e92",
@@ -44,5 +44,43 @@
     "zh-Hant.lproj/AppCatalog.strings": "bd79ad60fd9065d1e85501bd6b8cd00eec13410fc0def93340d9f7cb20b3ab13"
   },
   "generator": "gewill/AppCatalog:1",
+  "icons": {
+    "Assets.xcassets/AppCatalog-clickman.imageset/icon.png": [
+      "2be60ae6d44be83006cd6a078232111dfeebfe6c40672684a87652ee4c44a905",
+      256
+    ],
+    "Assets.xcassets/AppCatalog-imagepet.imageset/icon.png": [
+      "e6ac9ddf1340f52cdd48a94e2d105c78d39a2298fbbcdea8499084608d8bc2f8",
+      256
+    ],
+    "Assets.xcassets/AppCatalog-iperfman.imageset/icon.png": [
+      "aa0eafcf7429b3586641951ba0a9fe934ab3e70abcafff2c8739b508ce687c2c",
+      256
+    ],
+    "Assets.xcassets/AppCatalog-openccman.imageset/icon.png": [
+      "80ddc4bb1a4526bc7e6899c5b0df5ce2a59f19c040af7b3bb68fc32419a0e34b",
+      256
+    ],
+    "Assets.xcassets/AppCatalog-pingman.imageset/icon.png": [
+      "b018830d36ac0519dae8597710ecc9d0ab3bd87927d738293990e023f2164416",
+      256
+    ],
+    "Assets.xcassets/AppCatalog-relationship.imageset/icon.png": [
+      "04e205cffc7eeb675423e74661a71e2b9ba7c1fe5e7e9593e6dbe3a0f1fa800b",
+      256
+    ],
+    "Assets.xcassets/AppCatalog-secret-diary.imageset/icon.png": [
+      "72ae345da66020f5d479dacd8d1fc7e6d063b67186c0be16cfdde59014d6a6c9",
+      256
+    ],
+    "Assets.xcassets/AppCatalog-subbill.imageset/icon.png": [
+      "6d9efd0e78e8c8e5c388ea86ab0a0f00bc38dcbabf0a721ed91ea26774f08af6",
+      256
+    ],
+    "Assets.xcassets/AppCatalog-swiftymodel.imageset/icon.png": [
+      "f0166a49ba9201592d4c9681de3eb438f76f1bf8af0a1bbb96d88e0b8b8b6f90",
+      256
+    ]
+  },
   "schemaVersion": 1
 }

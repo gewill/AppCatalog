@@ -6,8 +6,10 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
+from unittest import mock
 
 SPEC = importlib.util.spec_from_file_location("catalog", Path(__file__).resolve().parents[1] / "scripts/catalog.py")
 catalog = importlib.util.module_from_spec(SPEC)
@@ -35,6 +37,11 @@ class CatalogTests(unittest.TestCase):
         self.data = {"schemaVersion": 1, "sourceLanguage": "en", "locales": ["en", "zh-Hans"], "apps": [app]}
         self.write()
         self.output = self.root / catalog.RESOURCE_PATH
+        self.icon = self.output / "Assets.xcassets/AppCatalog-alpha.imageset/icon.png"
+        # The checks run on Linux too, which has no sips.
+        resize = mock.patch.object(catalog, "small_icon", side_effect=lambda data, suffix: b"small " + data)
+        self.small_icon = resize.start()
+        self.addCleanup(resize.stop)
 
     def write(self):
         (self.root / "catalog.json").write_bytes(catalog.json_bytes(self.data))
@@ -136,7 +143,28 @@ class CatalogTests(unittest.TestCase):
         self.write()
         catalog.validate(self.root)
         self.generate()
-        self.assertEqual((self.output / "Assets.xcassets/AppCatalog-alpha.imageset/icon.jpg").read_bytes(), data)
+        self.small_icon.assert_called_once_with(data, ".jpg")
+        self.assertEqual(self.icon.read_bytes(), b"small " + data)
+
+    def test_icon_is_made_again_only_when_needed(self):
+        self.generate()
+        self.generate()
+        self.assertEqual(self.small_icon.call_count, 1)
+        artwork = self.root / "icons/alpha.png"
+        artwork.write_bytes(artwork.read_bytes() + b" new")
+        self.app()["icon"]["sha256"] = catalog.digest(artwork.read_bytes())
+        self.write()
+        self.assertEqual(self.generate(check=True), 1)
+        self.assertEqual(self.small_icon.call_count, 1)
+        self.generate()
+        self.assertEqual(self.icon.read_bytes(), b"small " + artwork.read_bytes())
+        self.icon.write_bytes(b"changed by hand")
+        self.assertEqual(self.generate(check=True), 1)
+        self.generate()
+        self.assertEqual(self.icon.read_bytes(), b"small " + artwork.read_bytes())
+        self.assertEqual(self.generate(check=True), 0)
+        with mock.patch.object(catalog, "ICON_PIXELS", 128):
+            self.assertEqual(self.generate(check=True), 1)
 
     def test_unsafe_icon_paths(self):
         for path in ("../alpha.png", "/tmp/alpha.png", "icons/../alpha.png", "icons//alpha.png", "icons\\alpha.png"):
@@ -253,6 +281,29 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unsafe"):
             self.generate()
         self.assertEqual(self.snapshot(), before)
+
+
+class IconTests(unittest.TestCase):
+    root = Path(__file__).resolve().parents[1]
+
+    def assert_small(self, data):
+        self.assertTrue(data.startswith(b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" + (256).to_bytes(4, "big") * 2))
+
+    def test_bundled_icons_are_small(self):
+        icons = [p for p in (self.root / catalog.RESOURCE_PATH).glob("Assets.xcassets/*.imageset/*") if p.suffix != ".json"]
+        self.assertEqual(len(icons), len(catalog.read_json(self.root / "catalog.json")["apps"]))
+        for path in icons:
+            with self.subTest(path=path.parent.name):
+                self.assert_small(path.read_bytes())
+
+    @unittest.skipUnless(shutil.which("sips"), "sips is part of macOS")
+    def test_sips_resizes_png_and_jpeg(self):
+        for name in ("icons/openccman.png", "icons/secret-diary.jpg"):
+            path = self.root / name
+            with self.subTest(name=name):
+                self.assert_small(catalog.small_icon(path.read_bytes(), path.suffix))
+        with self.assertRaisesRegex(ValueError, "could not resize"):
+            catalog.small_icon(b"corrupt", ".png")
 
 
 if __name__ == "__main__":
