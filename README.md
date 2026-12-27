@@ -44,17 +44,21 @@ Adding a product here does **not** automatically add a row to any app. Clickman 
 | --- | --- |
 | Stable product IDs and App Store IDs | Selection, order, self-exclusion and platform eligibility |
 | Names and localized descriptions | Language preference and general UI labels |
-| Bundled icons and provenance | Layout, image size, clipping and accessibility |
+| Bundled 256×256 icons and provenance | Layout, displayed size, clipping and accessibility |
 | Encoded App Store URLs | Attribution, opening links, Pro visibility and navigation |
 
 The package provides no recommendation screen, runtime metadata fetching, analytics or purchase logic.
+
+### Icon size
+
+Bundled icons are **256×256 PNG** files, sharp up to 85 pt on a 3x iPhone and 128 pt on a 2x iPad or Mac. Every host app bundles all of them, also those of products it does not show; together they add about 0.6 MB. `scripts/catalog.py generate` makes them from the full-size artwork in [icons/](icons/), which stays out of apps. Websites use that artwork.
 
 ## Requirements
 
 - Swift tools **5.9+**.
 - Declared deployment minimums: **iOS/iPadOS 15**, **macOS 12**, **tvOS 15**. Mac Catalyst uses the iOS minimum. These are compatibility declarations, not a claim that every platform has been visually tested.
 - Xcode compiles the image asset catalog; command-line SwiftPM tests do not establish rendered-icon correctness.
-- Maintainers need **Python 3.9+**, with no third-party packages. Consuming apps need neither Python nor a generation build phase.
+- Maintainers need **Python 3.9+**, with no third-party packages. Changing artwork also needs a Mac, because `generate` resizes icons with `sips`. Consuming apps need neither Python nor a generation build phase.
 
 ## Add the package
 
@@ -64,13 +68,9 @@ In Xcode, add the URL below and link the **AppCatalog** product to every consumi
 https://github.com/gewill/AppCatalog.git
 ```
 
-Select **Commit** and pin the initial implementation merged in [PR #2](https://github.com/gewill/AppCatalog/pull/2):
+Select **Commit** and pin the newest commit of [`main`](https://github.com/gewill/AppCatalog/commits/main). Older commits have fewer products and larger icons.
 
-```text
-5c94b45666301a571e1c166603ad5be0774ffdc6
-```
-
-Commit both the project change and `Package.resolved`. No version tags exist as of 2026-10-02; use a reviewed revision rather than a nonexistent version or a moving branch.
+Commit both the project change and `Package.resolved`. There are no version tags; pin a commit rather than a moving branch.
 
 For a SwiftPM host, add these entries to its `Package.swift`:
 
@@ -78,7 +78,7 @@ For a SwiftPM host, add these entries to its `Package.swift`:
 // In dependencies:
 .package(
     url: "https://github.com/gewill/AppCatalog.git",
-    revision: "5c94b45666301a571e1c166603ad5be0774ffdc6"
+    revision: "<newest commit of main>"
 )
 
 // In the consuming target's dependencies:
@@ -151,8 +151,8 @@ Verify live language switching, fallback and persistence in each host. A resourc
 | Location | Purpose | Edit directly? |
 | --- | --- | --- |
 | [catalog.json](catalog.json) | Product records, translations and artwork provenance | Yes |
-| [icons/](icons/) | Normalized PNG/JPEG artwork | Yes |
-| [Sources/AppCatalog/Resources/](Sources/AppCatalog/Resources/) | Generated JSON, asset catalog and localized `.strings` | No |
+| [icons/](icons/) | Normalized full-size PNG/JPEG artwork | Yes |
+| [Sources/AppCatalog/Resources/](Sources/AppCatalog/Resources/) | Generated JSON, asset catalog with small icons and localized `.strings` | No |
 | [scripts/catalog.py](scripts/catalog.py) | Offline validation and generation | For tooling changes |
 | [Sources/AppCatalog/AppCatalog.swift](Sources/AppCatalog/AppCatalog.swift) | Public Swift API | For behavior changes |
 
@@ -160,7 +160,7 @@ Generated resources are committed so consuming apps can build directly. Edit tra
 
 1. **Create an Issue and branch.** Verify the public App Store ID; do not substitute unpublished artwork or combine paid/free products.
 2. **Update the canonical data.** Keep `id` stable when names change. Complete every declared locale. Reused source keys must have identical translations.
-3. **Record artwork provenance.** Include the source URL, public version, retrieval date, original SHA-256, transform and final SHA-256. Inspect changed artwork visually.
+3. **Add artwork at full size and record its provenance.** Include the source URL, public version, retrieval date, original SHA-256, transform and final SHA-256. Inspect changed artwork visually.
 4. **Regenerate and validate.** Run the checks below. Include real before/after consumer captures when visible content changes.
 5. **Commit, push and open a PR.** After checks and review, squash-merge to `main`.
 6. **Update consumers separately.** Each host pins the approved merge revision, updates its lockfile and verifies the affected UI in its own PR. Installed apps change only when those app updates ship.
@@ -192,12 +192,14 @@ git diff --check
 
 ## Integration status
 
-Checked on **2026-10-02**; linked PRs are the source for subsequent changes.
+Checked on **2026-12-27**; linked PRs are the source for subsequent changes.
 
 | Project | Status |
 | --- | --- |
 | AppCatalog | [Initial package merged](https://github.com/gewill/AppCatalog/pull/2); no version tag yet |
-| Pingman | [Integration PR #139](https://github.com/gewill/Pingman/pull/139) open. Native Mac build, light/dark and language checks completed; adoption not merged or released |
+| Pingman | In use since v2.0 ([PR #139](https://github.com/gewill/Pingman/pull/139)) |
+| Relationship | Adoption prepared for v2.0, not released |
+| Blog | Makes its own icons from the full-size artwork |
 | OpenCCman | Existing recommendation UI; not migrated. Pro visibility rules stay in the host |
 | Clickman | Recommendation code belongs to an older screen; its current AppKit interface needs a separate integration decision |
 | iPerfman / Secret Diary | No current My Apps entry found in the initial audit; adding one is separate product work |
